@@ -1,5 +1,5 @@
 {
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   inputs.haskell-ci-src = {
     url = "github:haskell-CI/haskell-ci";
     flake = false;
