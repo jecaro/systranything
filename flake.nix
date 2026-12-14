@@ -82,7 +82,7 @@
             };
           } //
           # Additional shells for the compiler versions we support
-          pkgs.lib.attrsets.genAttrs [ "ghc9103" "ghc9124" "ghc9141" ] (
+          pkgs.lib.attrsets.genAttrs [ "ghc9103" "ghc9124" "ghc9142" ] (
             ghc: pkgs.haskell.packages.${ghc}.shellFor {
               # No package in scope. One need to call `cabal update` and start
               # for here.
