@@ -42,12 +42,15 @@
           let
             pkgs = nixpkgsFor.${system};
 
+            # haskell-ci needs a newer Cabal-syntax than the one shipped with GHC
+            Cabal-syntax = pkgs.haskellPackages.Cabal-syntax_3_18_1_0;
+
             cabal-install-parsers = pkgs.haskell.lib.dontCheck (
               pkgs.haskell.lib.doJailbreak (
                 pkgs.haskellPackages.callCabal2nix
                   "cabal-install-parsers"
                   "${haskell-ci-src}/cabal-install-parsers"
-                  { }
+                  { inherit Cabal-syntax; }
               ));
             haskell-ci =
               pkgs.haskell.lib.doJailbreak (
@@ -55,7 +58,7 @@
                   "haskell-ci"
                   haskell-ci-src
                   {
-                    inherit cabal-install-parsers;
+                    inherit Cabal-syntax cabal-install-parsers;
                   }).overrideAttrs (oldAttrs: {
                   # Being behind a flag makes the failbreaking not working
                   postPatch = oldAttrs.postPatch or "" + ''
