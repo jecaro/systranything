@@ -5,7 +5,7 @@
 [![hackage][hackage-png]][hackage]
 
 `systranything` lets you put anything in your system tray. It is supported by 
-all destop environment that implements the [StatusNotifierHost 
+all desktop environment that implements the [StatusNotifierHost 
 specification][status-notifier-host] from [freedesktop.org][freedesktop] 
 ([KDE][kde], [XFCE][xfce], ...).
 
